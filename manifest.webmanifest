@@ -1,0 +1,17 @@
+{
+  "name": "S2G Esports | Resmî Koleksiyon",
+  "short_name": "S2G Esports",
+  "description": "S2G Esports resmî ürün koleksiyonu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0519",
+  "theme_color": "#0a0519",
+  "icons": [
+    {
+      "src": "./s2g-logo-clean.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
