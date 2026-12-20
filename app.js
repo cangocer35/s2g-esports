@@ -70,7 +70,7 @@
       name: `S2G ${String(i + 1).padStart(2, '0')} ${name}`,
       category: 'Formalar',
       price: 1199.9,
-      image: `products/forma-${slugify(name)}.jpg`,
+      image: `./forma-${slugify(name)}.jpg`,
       tag: i < 2 ? 'Yeni' : i === 4 ? 'Popüler' : null,
     })),
     Sweatshirtler: sweatNames.map((name, i) => ({
@@ -78,7 +78,7 @@
       name: `S2G-${String(i + 1).padStart(2, '0')} ${name}`,
       category: 'Sweatshirtler',
       price: 1899.9,
-      image: `products/sweat-${slugify(name)}.jpg`,
+      image: `./sweat-${slugify(name)}.jpg`,
       tag: i === 1 ? 'Çok Satan' : i === 4 ? 'Yeni' : null,
     })),
     Kolyeler: accessoryNames.map((name, i) => ({
@@ -86,7 +86,7 @@
       name: `S2G ${String(i + 1).padStart(2, '0')} ${name} Kolye`,
       category: 'Kolyeler',
       price: 449.9,
-      image: `products/kolye-${slugify(name)}.jpg`,
+      image: `./kolye-${slugify(name)}.jpg`,
       tag: i === 0 ? 'Özel' : null,
     })),
     Bileklikler: accessoryNames.map((name, i) => ({
@@ -94,7 +94,7 @@
       name: `S2G ${String(i + 1).padStart(2, '0')} ${name} Bileklik`,
       category: 'Bileklikler',
       price: 299.9,
-      image: `products/bileklik-${slugify(name)}.jpg`,
+      image: `./bileklik-${slugify(name)}.jpg`,
       tag: i === 0 ? 'Özel' : null,
     })),
     Ayakkabılar: accessoryNames.map((name, i) => ({
@@ -102,7 +102,7 @@
       name: `S2G ${String(i + 1).padStart(2, '0')} ${name} Ayakkabı`,
       category: 'Ayakkabılar',
       price: 3499.9,
-      image: `products/ayakkabi-${slugify(name)}.jpg`,
+      image: `./ayakkabi-${slugify(name)}.jpg`,
       tag: i === 0 ? 'Sınırlı' : null,
     })),
     'Mouse Pad’ler': gearNames.map((name, i) => ({
@@ -110,7 +110,7 @@
       name: `S2G Mouse Pad ${name}`,
       category: 'Mouse Pad’ler',
       price: 699.9,
-      image: `products/mousepad-${slugify(name)}.jpg`,
+      image: `./mousepad-${slugify(name)}.jpg`,
       tag: i === 0 ? 'Pro' : null,
     })),
     'Oyuncu Koltukları': gearNames.map((name, i) => ({
@@ -118,7 +118,7 @@
       name: `S2G Oyuncu Koltuğu ${name}`,
       category: 'Oyuncu Koltukları',
       price: 9999.9,
-      image: `products/koltuk-${slugify(name)}.jpg`,
+      image: `./koltuk-${slugify(name)}.jpg`,
       tag: i === 0 ? 'Pro' : null,
     })),
   };
@@ -959,3 +959,4 @@
     });
   }
 })();
+
