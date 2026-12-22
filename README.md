@@ -4,16 +4,18 @@ Static website for the S2G Esports collection. The current version matches the l
 
 ## Preview locally
 
-Open `index.html` in a browser. The site uses plain HTML, CSS, and JavaScript; no build step is required.
+Open `index.html` in a browser. Each main section and product category has its own HTML page. The site uses shared CSS and JavaScript files; no build step is required.
 
 ## Files
 
-- `index.html` — page content and navigation
+- `index.html` — home page
+- `urunler.html`, `formalar.html`, `sweatshirtler.html`, `kolyeler.html`, `bileklikler.html`, `ayakkabilar.html`, `mousepadler.html`, `oyuncu-koltuklari.html` — individual product pages
+- `hakkinda.html` — about page
 - `styles.css` — layout and visual styles
 - `app.js` — interactive behavior and product data
 - Product image files — stored beside the page files
 
 ## Analytics
 
-The Google Analytics ID in `index.html` is a placeholder (`G-XXXXXXXXXX`). Replace it with your own measurement ID if you want analytics enabled.
+The Google Analytics measurement ID is configured in `index.html` as `G-ZPVYDCVSR1`.
 

@@ -325,13 +325,24 @@
   };
 
   const openCategory = (name) => {
-    activeCategory = name;
-    searchQuery = '';
-    searchInput.value = '';
-    renderCatalog({ scroll: true });
+    const pages = {
+      'Tüm Ürünler': 'urunler.html',
+      Formalar: 'formalar.html',
+      Sweatshirtler: 'sweatshirtler.html',
+      Kolyeler: 'kolyeler.html',
+      Bileklikler: 'bileklikler.html',
+      Ayakkabılar: 'ayakkabilar.html',
+      'Mouse Pad’ler': 'mousepadler.html',
+      'Oyuncu Koltukları': 'oyuncu-koltuklari.html',
+    };
+    window.location.href = pages[name] || 'urunler.html';
   };
 
   const openAbout = () => {
+    if (document.body.dataset.page !== 'about') {
+      window.location.href = 'hakkinda.html';
+      return;
+    }
     activeCategory = null;
     searchQuery = '';
     searchInput.value = '';
@@ -346,6 +357,10 @@
   };
 
   const goHome = ({ scroll = true } = {}) => {
+    if (document.body.dataset.page !== 'home') {
+      window.location.href = 'index.html';
+      return;
+    }
     activeCategory = null;
     searchQuery = '';
     searchInput.value = '';
@@ -634,30 +649,11 @@
   });
 
   // Nav links
-  document.querySelectorAll('.nav-links a').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const nav = a.dataset.nav;
-      if (nav === 'home') {
-        e.preventDefault();
-        goHome();
-      } else if (nav === 'all') {
-        e.preventDefault();
-        openCategory('Tüm Ürünler');
-      } else if (nav === 'Formalar' || nav === 'Sweatshirtler') {
-        e.preventDefault();
-        openCategory(nav);
-      } else if (nav === 'about') {
-        e.preventDefault();
-        openAbout();
-      } else if (nav === 'services') {
-        updateNavState('services');
-      }
-    });
-  });
-
   document.getElementById('brand-home').addEventListener('click', (e) => {
-    e.preventDefault();
-    goHome();
+    if (document.body.dataset.page === 'home') {
+      e.preventDefault();
+      goHome();
+    }
   });
 
   document.getElementById('back-home').addEventListener('click', () => goHome());
@@ -740,6 +736,20 @@
   // Init
   renderCategoryBar();
   renderHome();
+  const pageCategory = document.body.dataset.category;
+  if (pageCategory) {
+    activeCategory = pageCategory;
+    homeSections.classList.add('hidden');
+    heroSection.style.display = 'none';
+    categoryView.classList.add('active');
+    renderCatalog();
+  } else if (document.body.dataset.page === 'about') {
+    homeSections.classList.add('hidden');
+    heroSection.style.display = 'none';
+    categorySection.style.display = 'none';
+    aboutView.classList.add('active');
+    updateNavState('about');
+  }
   renderCart();
   renderFavs();
   startSlider();
